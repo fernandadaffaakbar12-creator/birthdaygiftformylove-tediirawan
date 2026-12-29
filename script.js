@@ -536,7 +536,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN (18 Oktober = 1810)
-        const SECRET_PIN = "3010";
+        const SECRET_PIN = "3007";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -849,7 +849,7 @@ function openMediaModalFromCard(el) {
         const teksCaption = customCaption ? customCaption : (capNode ? capNode.innerText : '');
         if (modalCaption) modalCaption.innerText = teksCaption;
     }
-    // B. Kartu Favorit Biasa (Food / Drink / Person)
+    // B. Kartu Favorit (Food / Person)
     else if (el.classList.contains('planet-card')) {
         const imgNode = el.querySelector('img');
         if (imgNode) modalImg.src = imgNode.src;
@@ -891,275 +891,157 @@ function openMediaModalFromCard(el) {
 }
 
 function initInteractiveFavoritesDeck() {
-    const stage = document.getElementById('fav-deck-stage');
-    const cards = Array.from(document.querySelectorAll('.fav-card'));
-    const tabs = Array.from(document.querySelectorAll('.fav-tab-pill'));
-    const dots = Array.from(document.querySelectorAll('.fav-dot'));
-    const prevBtn = document.getElementById('fav-prev-btn');
-    const nextBtn = document.getElementById('fav-next-btn');
+    const duo = document.getElementById('fav-duo');
+    if (!duo) return;
 
-    if (!stage || cards.length === 0) return;
+    const cards = Array.from(duo.querySelectorAll('.fav-flip'));
+    if (cards.length === 0) return;
 
-    const total = cards.length;
-    let activeIndex = 0;
+    const countEl = document.getElementById('fav-open-count');
+    const progressHearts = Array.from(document.querySelectorAll('.fav-progress-heart'));
+    const linkWrap = duo.querySelector('.fav-duo-link');
+    const linkHeart = linkWrap ? linkWrap.querySelector('span') : null;
+    const finale = document.getElementById('fav-finale');
+    const resetBtn = document.getElementById('fav-reset-btn');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let finaleShown = false;
 
-    // Sinkronkan thumbnail otomatis untuk YouTube & Spotify hanya jika belum memakai foto lokal khusus
+    // Ledakan emoji kecil dari tengah sebuah elemen
+    function burstFrom(el, emojis, amount) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        for (let i = 0; i < amount; i++) {
+            const p = document.createElement('span');
+            p.className = 'fav-burst-particle';
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 70 + Math.random() * 110;
+            p.style.left = cx + 'px';
+            p.style.top = cy + 'px';
+            p.style.fontSize = (0.9 + Math.random() * 0.8).toFixed(2) + 'rem';
+            p.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+            p.style.setProperty('--ty', (Math.sin(angle) * dist - 40).toFixed(1) + 'px');
+            p.style.setProperty('--rot', ((Math.random() - 0.5) * 120).toFixed(0) + 'deg');
+            p.style.setProperty('--s', (0.8 + Math.random() * 0.7).toFixed(2));
+            p.style.setProperty('--dur', (0.9 + Math.random() * 0.6).toFixed(2) + 's');
+
+            document.body.appendChild(p);
+            p.addEventListener('animationend', () => p.remove());
+            setTimeout(() => p.remove(), 2200);
+        }
+    }
+
+    function updateProgress() {
+        const opened = cards.filter(c => c.classList.contains('is-flipped')).length;
+        if (countEl) countEl.textContent = String(opened);
+
+        progressHearts.forEach((heart, idx) => {
+            const isOn = !!(cards[idx] && cards[idx].classList.contains('is-flipped'));
+            const wasOn = heart.classList.contains('is-on');
+            heart.textContent = isOn ? '💖' : '🤍';
+            if (isOn && !wasOn) {
+                heart.classList.remove('is-on');
+                void heart.offsetWidth; // restart animasi
+                heart.classList.add('is-on');
+            } else if (!isOn) {
+                heart.classList.remove('is-on');
+            }
+        });
+
+        const allOpen = opened === cards.length;
+        duo.classList.toggle('all-open', allOpen);
+        if (linkHeart) linkHeart.textContent = allOpen ? '💞' : '🤍';
+
+        if (finale) {
+            finale.classList.toggle('show', allOpen);
+            finale.setAttribute('aria-hidden', String(!allOpen));
+        }
+
+        if (allOpen && !finaleShown) {
+            finaleShown = true;
+            setTimeout(() => burstFrom(linkWrap, ['💖', '💕', '✨', '🤍', '💞'], 26), 450);
+        } else if (!allOpen) {
+            finaleShown = false;
+        }
+    }
+
+    function resetTilt(card) {
+        const inner = card.querySelector('.fav-flip-inner');
+        card.classList.remove('is-tilting');
+        if (inner) {
+            inner.style.setProperty('--rx', '0deg');
+            inner.style.setProperty('--ry', '0deg');
+        }
+    }
+
+    function toggleCard(card, forceState) {
+        const willFlip = typeof forceState === 'boolean' ? forceState : !card.classList.contains('is-flipped');
+        if (willFlip === card.classList.contains('is-flipped')) return;
+
+        resetTilt(card);
+        card._tiltLockUntil = Date.now() + 850;
+        card.classList.toggle('is-flipped', willFlip);
+        card.setAttribute('aria-pressed', String(willFlip));
+
+        if (willFlip) {
+            const emojis = (card.getAttribute('data-burst') || '💖,✨,🤍').split(',');
+            setTimeout(() => burstFrom(card, emojis, 16), 220);
+        }
+        updateProgress();
+    }
+
     cards.forEach(card => {
-        if (!card.hasAttribute('data-embed')) return;
-        const info = normalizeEmbedInfo(card.getAttribute('data-embed'));
+        const inner = card.querySelector('.fav-flip-inner');
+        const zoomBtn = card.querySelector('.fav-zoom-btn');
 
-        if (info.platform === 'youtube' && info.thumbUrl) {
-            const ytImg = card.querySelector('.yt-auto-thumb');
-            if (ytImg) {
-                const rawSrc = (ytImg.getAttribute('src') || '').trim();
-                if (!rawSrc || rawSrc.includes('img.youtube.com')) {
-                    ytImg.src = info.thumbUrl;
-                } else {
-                    ytImg.addEventListener('error', () => { ytImg.src = info.thumbUrl; }, { once: true });
-                }
-            }
-        } else if (info.platform === 'spotify' && info.publicUrl) {
-            const spImg = card.querySelector('.spotify-auto-thumb');
-            if (spImg) {
-                const rawSrc = (spImg.getAttribute('src') || '').trim();
-                const fetchSpotifyThumb = () => {
-                    fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(info.publicUrl))
-                        .then(res => (res.ok ? res.json() : null))
-                        .then(data => {
-                            if (data && data.thumbnail_url) {
-                                spImg.src = data.thumbnail_url;
-                            }
-                        })
-                        .catch(() => { });
-                };
-                if (!rawSrc || rawSrc === 'img/2.jpeg' || rawSrc.includes('spotifycdn.com')) {
-                    fetchSpotifyThumb();
-                } else {
-                    spImg.addEventListener('error', fetchSpotifyThumb, { once: true });
-                }
-            }
-        }
-    });
-
-    function getCircularOffset(index, center) {
-        let diff = index - center;
-        const half = Math.floor(total / 2);
-        if (diff > half) diff -= total;
-        if (diff < -half) diff += total;
-        return diff;
-    }
-
-    function layoutDeck(dragOffsetX = 0, tiltX = 0, tiltY = 0) {
-        const isMobile = window.innerWidth <= 600;
-        const stepX1 = isMobile ? 76 : 118;
-        const stepX2 = isMobile ? 126 : 200;
-
-        cards.forEach((card, i) => {
-            const offset = getCircularOffset(i, activeIndex);
-            const absOff = Math.abs(offset);
-
-            card.classList.toggle('is-active', offset === 0);
-
-            let tx = 0;
-            let ty = 0;
-            let tz = 0;
-            let rotZ = 0;
-            let rotY = 0;
-            let rotX = 0;
-            let scale = 1;
-            let opacity = 1;
-            let zIndex = 10 - absOff * 2;
-
-            if (offset === 0) {
-                tx = dragOffsetX * 0.55;
-                ty = Math.abs(dragOffsetX) * 0.04;
-                tz = 30;
-                rotZ = dragOffsetX * 0.045;
-                rotY = tiltY + dragOffsetX * 0.04;
-                rotX = tiltX;
-                scale = 1;
-                opacity = 1;
-                zIndex = 12;
-            } else if (absOff === 1) {
-                const dir = Math.sign(offset);
-                tx = dir * stepX1 + dragOffsetX * 0.22;
-                ty = 16;
-                tz = -45;
-                rotZ = dir * 8;
-                rotY = dir * -14;
-                scale = 0.86;
-                opacity = 0.92;
-                zIndex = 8;
-            } else {
-                const dir = Math.sign(offset);
-                tx = dir * stepX2 + dragOffsetX * 0.1;
-                ty = 34;
-                tz = -110;
-                rotZ = dir * 15;
-                rotY = dir * -22;
-                scale = 0.73;
-                opacity = 0.62;
-                zIndex = 4;
-            }
-
-            card.style.zIndex = String(zIndex);
-            card.style.opacity = String(opacity);
-            card.style.transform =
-                `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz}px) ` +
-                `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) ` +
-                `scale(${scale})`;
-        });
-
-        tabs.forEach((tab, idx) => tab.classList.toggle('active', idx === activeIndex));
-        dots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIndex));
-    }
-
-    function goToCard(newIndex) {
-        activeIndex = ((newIndex % total) + total) % total;
-        layoutDeck(0, 0, 0);
-    }
-
-    // Tab kategori & indikator titik
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const idx = parseInt(tab.getAttribute('data-index'), 10);
-            if (!isNaN(idx)) goToCard(idx);
-        });
-    });
-
-    dots.forEach(dot => {
-        dot.addEventListener('click', () => {
-            const idx = parseInt(dot.getAttribute('data-index'), 10);
-            if (!isNaN(idx)) goToCard(idx);
-        });
-    });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => goToCard(activeIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToCard(activeIndex + 1));
-
-    // Drag / Swipe interaktif (Touch & Mouse) + 3D Tilt pada kartu tengah
-    let isPointerDown = false;
-    let startX = 0;
-    let startY = 0;
-    let currentDragX = 0;
-    let movedSignificantly = false;
-    let dragLockHorizontal = null;
-
-    function onDragStart(clientX, clientY) {
-        isPointerDown = true;
-        startX = clientX;
-        startY = clientY;
-        currentDragX = 0;
-        movedSignificantly = false;
-        dragLockHorizontal = null;
-        cards.forEach(c => c.classList.add('is-dragging'));
-    }
-
-    function onDragMove(clientX, clientY, e) {
-        if (!isPointerDown) return false;
-        const dx = clientX - startX;
-        const dy = clientY - startY;
-
-        if (dragLockHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-            dragLockHorizontal = Math.abs(dx) > Math.abs(dy);
-        }
-
-        if (dragLockHorizontal === false) {
-            return false;
-        }
-
-        if (Math.abs(dx) > 10) {
-            movedSignificantly = true;
-            if (e && e.cancelable) e.preventDefault();
-        }
-
-        currentDragX = Math.max(-180, Math.min(180, dx));
-        layoutDeck(currentDragX, 0, 0);
-        return true;
-    }
-
-    function onDragEnd() {
-        if (!isPointerDown) return;
-        isPointerDown = false;
-        cards.forEach(c => c.classList.remove('is-dragging'));
-
-        if (currentDragX <= -45) {
-            goToCard(activeIndex + 1);
-        } else if (currentDragX >= 45) {
-            goToCard(activeIndex - 1);
-        } else {
-            layoutDeck(0, 0, 0);
-        }
-        currentDragX = 0;
-    }
-
-    stage.addEventListener('touchstart', (e) => {
-        if (e.touches.length > 0) {
-            onDragStart(e.touches[0].clientX, e.touches[0].clientY);
-        }
-    }, { passive: true });
-
-    stage.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-            onDragMove(e.touches[0].clientX, e.touches[0].clientY, e);
-        }
-    }, { passive: false });
-
-    stage.addEventListener('touchend', onDragEnd);
-    stage.addEventListener('touchcancel', onDragEnd);
-
-    stage.addEventListener('mousedown', (e) => {
-        onDragStart(e.clientX, e.clientY);
-    });
-
-    window.addEventListener('mousemove', (e) => {
-        if (isPointerDown) {
-            onDragMove(e.clientX, e.clientY, e);
-        }
-    });
-
-    window.addEventListener('mouseup', onDragEnd);
-
-    // Klik pada kartu: kartu samping -> geser ke tengah; kartu tengah -> buka foto / player YouTube / Spotify
-    cards.forEach((card, idx) => {
-        card.addEventListener('click', (e) => {
-            if (movedSignificantly) {
-                e.preventDefault();
+        // Tombol 🔍 -> buka foto besar (tanpa membalik kartu)
+        if (zoomBtn) {
+            zoomBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                movedSignificantly = false;
-                return;
-            }
-
-            if (idx !== activeIndex) {
-                goToCard(idx);
-            } else {
                 openMediaModalFromCard(card);
+            });
+        }
+
+        card.addEventListener('click', () => toggleCard(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.target !== card) return; // abaikan keydown dari tombol 🔍
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCard(card);
             }
         });
 
-        // 3D Tilt & Glare interaktif saat kursor bergerak di atas kartu tengah
-        card.addEventListener('mousemove', (e) => {
-            if (isPointerDown || idx !== activeIndex) return;
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width;
-            const py = (e.clientY - rect.top) / rect.height;
-            const tiltX = (0.5 - py) * 13;
-            const tiltY = (px - 0.5) * 15;
+        // 3D tilt + glare mengikuti kursor (khusus perangkat dengan mouse)
+        if (canHover && inner) {
+            card.addEventListener('mousemove', (e) => {
+                if (Date.now() < (card._tiltLockUntil || 0)) return;
+                const rect = card.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                const flipped = card.classList.contains('is-flipped');
 
-            card.style.setProperty('--glare-x', (px * 100).toFixed(1) + '%');
-            card.style.setProperty('--glare-y', (py * 100).toFixed(1) + '%');
-            layoutDeck(0, tiltX, tiltY);
-        });
+                card.classList.add('is-tilting');
+                inner.style.setProperty('--rx', ((0.5 - py) * 14).toFixed(1) + 'deg');
+                inner.style.setProperty('--ry', ((px - 0.5) * 16).toFixed(1) + 'deg');
+                card.style.setProperty('--glare-x', ((flipped ? 1 - px : px) * 100).toFixed(1) + '%');
+                card.style.setProperty('--glare-y', (py * 100).toFixed(1) + '%');
+            });
 
-        card.addEventListener('mouseleave', () => {
-            if (!isPointerDown && idx === activeIndex) {
-                layoutDeck(0, 0, 0);
-            }
-        });
+            card.addEventListener('mouseleave', () => resetTilt(card));
+        }
     });
 
-    window.addEventListener('resize', () => layoutDeck(0, 0, 0));
-    layoutDeck(0, 0, 0);
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            cards.forEach((card, i) => setTimeout(() => toggleCard(card, false), i * 160));
+        });
+    }
+
+    updateProgress();
 }
 
 document.addEventListener("DOMContentLoaded", function () {

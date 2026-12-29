@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love, Ferdian Al Hasyimi!</title>
+    <title>Happy Birthday My Love, Tedi Irawan!</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -13,7 +13,7 @@
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Adrianne Lenker - anything (Lyrics).mp3" type="audio/mpeg">
+        <source src="audio/Kasih Putih - Glenn Fredly (Lyrics_Lirik).mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
@@ -21,9 +21,9 @@
         <img src="img/4.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="song-title-wrapper">
-                <p class="song-title">Anything</p>
+                <p class="song-title">Kasih Putih</p>
             </div>
-            <p class="artist-name">Adrianne Lenker</p>
+            <p class="artist-name">Glenn Fredly</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -160,7 +160,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Favorite Person</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #8b542f; margin-top: 10px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Ferdian Al Hasyimi -</p>
+                Tedi Irawan -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini adalah hari yang paling spesial karena di hari ini, semesta membawa kamu ke
                 dunia.</p>
@@ -195,110 +195,89 @@
                 <span class="liquid-glass-bg title-i-know">i know about you</span>
             </h2>
 
-            <!-- Tab Kategori Interaktif (5 Kartu) -->
-            <div class="fav-interactive-tabs" id="fav-tabs" role="tablist" aria-label="Kategori Favorit">
-                <button type="button" class="fav-tab-pill active" data-index="0">🍝 Food</button>
-                <button type="button" class="fav-tab-pill" data-index="1">🥊 Hobby</button>
-                <button type="button" class="fav-tab-pill" data-index="2">💖 Person</button>
-                <button type="button" class="fav-tab-pill" data-index="3">▶️ Fav YT</button>
-                <button type="button" class="fav-tab-pill" data-index="4">🎧 Fav Song</button>
+            <!-- Duo Kartu Favorit Interaktif: Tebak -> Tap -> Flip 3D -->
+            <p class="fav-intro">Coba tebak dulu, terus tap kartunya buat buka jawabannya 🎁</p>
+
+            <div class="fav-progress" aria-live="polite">
+                <span><span id="fav-open-count">0</span>/2 terbuka</span>
+                <span class="fav-progress-heart">🤍</span>
+                <span class="fav-progress-heart">🤍</span>
             </div>
 
-            <!-- Dek 5 Kartu Interaktif (Tidak memutar otomatis: Geser / Klik Kartu Samping / Tap Tengah untuk Buka) -->
-            <div class="fav-deck-stage" id="fav-deck-stage">
-                <div class="fav-deck-track" id="fav-deck-track">
+            <div class="fav-duo" id="fav-duo">
 
-                    <!-- Kartu 1: Your favorite food -->
-                    <div class="planet-card fav-card" data-index="0" data-caption="Ikan Laut Bakar">
-                        <div class="fav-card-glare" aria-hidden="true"></div>
-                        <div class="fav-card-media">
-                            <img src="img/favorite-food.jpg" alt="Your favorite food" draggable="false">
-                            <span class="fav-card-badge">🍝 #1</span>
-                        </div>
-                        <div class="fav-card-footer">
-                            <p class="planet-caption">Your favorite food</p>
-                            <span class="fav-tap-chip">✨ Tap untuk lihat</span>
-                        </div>
-                    </div>
-
-                    <!-- Kartu 2: Your favorite drink -->
-                    <div class="planet-card fav-card" data-index="1" data-caption="">
-                        <div class="fav-card-glare" aria-hidden="true"></div>
-                        <div class="fav-card-media">
-                            <img src="img/favorite-drink.jpg" alt="Your favorite drink" draggable="false">
-                            <span class="fav-card-badge">🧋 #2</span>
-                        </div>
-                        <div class="fav-card-footer">
-                            <p class="planet-caption">Your favorite hobby</p>
-                            <span class="fav-tap-chip">✨ Tap untuk lihat</span>
-                        </div>
-                    </div>
-
-                    <!-- Kartu 3: Your favorite person -->
-                    <div class="planet-card fav-card" data-index="2" data-caption="Cinta">
-                        <div class="fav-card-glare" aria-hidden="true"></div>
-                        <div class="fav-card-media">
-                            <img src="img/favorite-person.jpg" alt="Your favorite person" draggable="false">
-                            <span class="fav-card-badge">💖 #3</span>
-                        </div>
-                        <div class="fav-card-footer">
-                            <p class="planet-caption">Your favorite person</p>
-                            <span class="fav-tap-chip">✨ Tap untuk lihat</span>
-                        </div>
-                    </div>
-
-                    <!-- Kartu 4: Your favorite yt (Embed YouTube) -->
-                    <div class="planet-card fav-card planet-yt" data-index="3" data-caption="BYON"
-                        data-embed="https://www.youtube.com/embed/7ZnvVwxFFPw?si=BDFv-tojDxC2D0oH">
-                        <div class="fav-card-glare" aria-hidden="true"></div>
-                        <div class="fav-card-media media-yt">
-                            <img src="img/favorite-yt.jpg" alt="Your favorite yt" class="yt-auto-thumb"
-                                draggable="false">
-                            <span class="fav-card-badge badge-yt">▶️ YouTube</span>
-                            <span class="music-play-btn yt-play-btn" aria-hidden="true">▶</span>
-                        </div>
-                        <div class="fav-card-footer">
-                            <p class="planet-caption">Your favorite yt</p>
-                            <span class="fav-tap-chip chip-yt">▶ Tap untuk tonton</span>
-                        </div>
-                    </div>
-
-                    <!-- Kartu 5: Your favorite song (Embed Spotify) -->
-                    <div class="planet-card fav-card planet-spotify" data-index="4" data-caption="Kita Kesana - Hindia"
-                        data-embed="https://open.spotify.com/embed/track/5DqSZFvWvSWg5eyCDi0CuW?utm_source=generator&si=87872a16d0a24a33">
-                        <div class="fav-card-glare" aria-hidden="true"></div>
-                        <div class="fav-card-media media-spotify">
-                            <div class="spotify-vinyl-disc" aria-hidden="true"></div>
-                            <img src="img/favorite-song.jpg" alt="Your favorite song" class="spotify-auto-thumb"
-                                draggable="false">
-                            <span class="fav-card-badge badge-spotify">🎧 Spotify</span>
-                            <div class="spotify-eq-bars" aria-hidden="true">
-                                <span></span><span></span><span></span><span></span>
+                <!-- Kartu 1: Your favorite food -->
+                <div class="planet-card fav-flip" data-index="0" data-caption="Goodday" data-burst="🐟,🔥,😋,✨,🤍"
+                    role="button" tabindex="0" aria-pressed="false"
+                    aria-label="Kartu makanan favorit, tap untuk membuka">
+                    <div class="fav-flip-inner">
+                        <div class="fav-face fav-front">
+                            <div class="fav-ribbon" aria-hidden="true"></div>
+                            <div class="fav-card-glare" aria-hidden="true"></div>
+                            <div class="fav-front-orb">
+                                <span class="fav-front-q">?</span>
+                                <span class="fav-front-emoji">🍽️</span>
                             </div>
-                            <span class="music-play-btn spotify-play-btn" aria-hidden="true">▶</span>
+                            <p class="fav-front-title">Your favorite drink</p>
+                            <p class="fav-front-guess">Kira-kira apa ya? 🤔</p>
+                            <span class="fav-tap-chip">✨ Tap untuk buka</span>
                         </div>
-                        <div class="fav-card-footer">
-                            <p class="planet-caption">Your favorite song</p>
-                            <span class="fav-tap-chip chip-spotify">🎧 Tap untuk putar</span>
+                        <div class="fav-face fav-back">
+                            <div class="fav-card-glare" aria-hidden="true"></div>
+                            <div class="fav-back-media">
+                                <img src="img/favorite-food.jpg" alt="Your favorite food" draggable="false">
+                                <span class="fav-card-badge">🍝 Food</span>
+                                <button type="button" class="fav-zoom-btn" aria-label="Lihat foto besar">🔍</button>
+                            </div>
+                            <p class="fav-back-answer planet-caption">Goodday</p>
+                            <p class="fav-back-note">Yang selalu bikin seger 😋</p>
                         </div>
                     </div>
+                </div>
 
+                <!-- Hati penghubung di antara dua kartu -->
+                <div class="fav-duo-link" aria-hidden="true"><span>🤍</span></div>
+
+                <!-- Kartu 2: Your favorite person -->
+                <div class="planet-card fav-flip" data-index="1" data-caption="Dinda" data-burst="💖,💕,💞,✨,🤍"
+                    role="button" tabindex="0" aria-pressed="false" aria-label="Kartu orang favorit, tap untuk membuka">
+                    <div class="fav-flip-inner">
+                        <div class="fav-face fav-front">
+                            <div class="fav-ribbon" aria-hidden="true"></div>
+                            <div class="fav-card-glare" aria-hidden="true"></div>
+                            <div class="fav-front-orb">
+                                <span class="fav-front-q">?</span>
+                                <span class="fav-front-emoji">💌</span>
+                            </div>
+                            <p class="fav-front-title">Your favorite person</p>
+                            <p class="fav-front-guess">Pasti udah tau dong? 😉</p>
+                            <span class="fav-tap-chip">✨ Tap untuk buka</span>
+                        </div>
+                        <div class="fav-face fav-back">
+                            <div class="fav-card-glare" aria-hidden="true"></div>
+                            <div class="fav-back-media">
+                                <img src="img/favorite-person.jpg" alt="Your favorite person" draggable="false">
+                                <span class="fav-card-badge">💖 Person</span>
+                                <button type="button" class="fav-zoom-btn" aria-label="Lihat foto besar">🔍</button>
+                            </div>
+                            <p class="fav-back-answer planet-caption">Cinta</p>
+                            <p class="fav-back-note">Orang yang paling kamu sayang 🤍</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pesan penutup setelah kedua kartu terbuka -->
+            <div class="fav-finale" id="fav-finale" aria-hidden="true">
+                <div class="fav-finale-card">
+                    <p class="fav-finale-title">Hal kecil, tapi aku ingat semuanya 💞</p>
+                    <p class="fav-finale-text">Karena semua tentang kamu selalu penting buat aku.</p>
+                    <button type="button" class="fav-reset-btn" id="fav-reset-btn">🔄 Tutup lagi kartunya</button>
                 </div>
             </div>
 
-            <!-- Navigasi Kartu Interaktif -->
-            <div class="fav-deck-controls">
-                <button type="button" class="fav-nav-btn" id="fav-prev-btn" aria-label="Kartu Sebelumnya">❮</button>
-                <div class="fav-dots" id="fav-dots">
-                    <button type="button" class="fav-dot active" data-index="0" aria-label="Kartu 1"></button>
-                    <button type="button" class="fav-dot" data-index="1" aria-label="Kartu 2"></button>
-                    <button type="button" class="fav-dot" data-index="2" aria-label="Kartu 3"></button>
-                    <button type="button" class="fav-dot" data-index="3" aria-label="Kartu 4"></button>
-                    <button type="button" class="fav-dot" data-index="4" aria-label="Kartu 5"></button>
-                </div>
-                <button type="button" class="fav-nav-btn" id="fav-next-btn" aria-label="Kartu Berikutnya">❯</button>
-            </div>
-            <p class="fav-deck-hint">✨ Geser kartu ke samping atau pilih tab di atas, lalu tap kartu tengah ✨</p>
+            <p class="fav-deck-hint">✨ Tap kartu untuk membalik, tap 🔍 untuk lihat foto besar ✨</p>
         </section>
 
         <section class="slide photo-panel show-on-scroll">
@@ -346,19 +325,18 @@
             <!-- Video Core Memories Section -->
             <div class="video-memories-wrapper">
                 <div class="video-memories-header">
-                    <p class="video-subtitle">A little collection of our sweetest memories, captured in one video. 🤍
+                    <p class="video-subtitle">Two little clips of us that I could replay over and over again. 🤍
                     </p>
                 </div>
 
-                <div class="video-cards-grid">
-                    <!-- Video Card 1 (1920x1080 = 16:9 Landscape, QuickTime .MOV / HEVC) -->
-                    <div class="video-card-item video-card-landscape">
-                        <div class="video-frame-container ratio-landscape">
+                <div class="video-cards-grid video-grid-duo">
+                    <!-- Video Card 1 (478x850 = 9:16 Portrait, .MOV / H.264) : Night selfie -->
+                    <div class="video-card-item video-card-portrait video-tilt-left">
+                        <div class="video-frame-container ratio-portrait">
                             <video id="video-memories-1" class="memory-video" autoplay loop muted playsinline controls
-                                preload="metadata">
+                                preload="auto">
+                                <source src="video/1.MOV" type="video/mp4">
                                 <source src="video/1.MOV" type="video/quicktime">
-                                <source src="video/1.MOV" type='video/mp4; codecs="hvc1"'>
-                                <source src="video/1.MOV">
                                 Browser kamu tidak mendukung pemutar video.
                             </video>
 
@@ -366,44 +344,19 @@
                                 data-video-target="video-memories-1" aria-label="Nyalakan atau matikan suara video 1">
                                 🔇 Tap suara
                             </button>
-
-                            <!-- Overlay hanya muncul jika video berformat landscape di HP portrait -->
-                            <div class="rotate-lock-overlay" id="rotate-overlay-1">
-                                <div class="rotate-phone-icon">
-                                    <svg viewBox="0 0 64 64" fill="none" class="phone-svg">
-                                        <rect x="20" y="8" width="24" height="48" rx="4" stroke="#d4a373"
-                                            stroke-width="2.5" fill="rgba(212, 163, 115, 0.2)" />
-                                        <circle cx="32" cy="50" r="2" fill="#d4a373" />
-                                        <line x1="26" y1="12" x2="38" y2="12" stroke="#d4a373" stroke-width="2"
-                                            stroke-linecap="round" />
-                                        <path d="M 48,22 C 54,28 54,36 48,42" stroke="#f0c896" stroke-width="2.5"
-                                            stroke-linecap="round" fill="none" />
-                                        <polygon points="46,40 50,45 52,38" fill="#f0c896" />
-                                    </svg>
-                                </div>
-                                <p class="rotate-hint-title">Tekan Tombol Ini</p>
-                                <p class="rotate-hint-desc">(Landscape) Untuk Memulai Video Ini</p>
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                    <button class="btn-rotate-play" onclick="handleRotateAndPlay(1)">
-                                        <span class="btn-icon">📺</span> Tekan Tombol Ini
-                                    </button>
-                                    <button class="btn-rotate-play btn-play-direct" onclick="handlePlayDirect(1)">
-                                        <span class="btn-icon">▶</span> Tonton di Sini
-                                    </button>
-                                </div>
-                            </div>
                         </div>
 
                         <div class="video-card-caption">
+                            <span class="video-tag">Night Selfie 📸</span>
                             <p class="video-romantic-caption">
-                                <em>One of my favorite moments with you</em>, rasanya selalu pengen aku <em>replay</em>
-                                terus tiap lagi kangen 🤍
+                                Malam-malam, muka absurd, ketawa nggak berhenti — <em>being chaotic with you</em>
+                                selalu jadi <em>favorite moment</em> aku 🤪🤍
                             </p>
                         </div>
                     </div>
 
-                    <!-- Video Card 2 (576x1024 = 9:16 Portrait, .MP4 / H.264) -->
-                    <div class="video-card-item video-card-portrait">
+                    <!-- Video Card 2 (478x850 = 9:16 Portrait, .MP4 / H.264) : Walking hand in hand -->
+                    <div class="video-card-item video-card-portrait video-tilt-right">
                         <div class="video-frame-container ratio-portrait">
                             <video id="video-memories-2" class="memory-video" autoplay loop muted playsinline controls
                                 preload="auto">
@@ -415,38 +368,13 @@
                                 data-video-target="video-memories-2" aria-label="Nyalakan atau matikan suara video 2">
                                 🔇 Tap suara
                             </button>
-
-                            <!-- Overlay hanya muncul jika video berformat landscape di HP portrait -->
-                            <div class="rotate-lock-overlay" id="rotate-overlay-2">
-                                <div class="rotate-phone-icon">
-                                    <svg viewBox="0 0 64 64" fill="none" class="phone-svg">
-                                        <rect x="20" y="8" width="24" height="48" rx="4" stroke="#d4a373"
-                                            stroke-width="2.5" fill="rgba(212, 163, 115, 0.2)" />
-                                        <circle cx="32" cy="50" r="2" fill="#d4a373" />
-                                        <line x1="26" y1="12" x2="38" y2="12" stroke="#d4a373" stroke-width="2"
-                                            stroke-linecap="round" />
-                                        <path d="M 48,22 C 54,28 54,36 48,42" stroke="#f0c896" stroke-width="2.5"
-                                            stroke-linecap="round" fill="none" />
-                                        <polygon points="46,40 50,45 52,38" fill="#f0c896" />
-                                    </svg>
-                                </div>
-                                <p class="rotate-hint-title">Tekan Tombol Ini</p>
-                                <p class="rotate-hint-desc">(Landscape) Untuk Memulai Video Ini</p>
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                    <button class="btn-rotate-play" onclick="handleRotateAndPlay(2)">
-                                        <span class="btn-icon">📺</span> Tekan Tombol Ini
-                                    </button>
-                                    <button class="btn-rotate-play btn-play-direct" onclick="handlePlayDirect(2)">
-                                        <span class="btn-icon">▶</span> Tonton di Sini
-                                    </button>
-                                </div>
-                            </div>
                         </div>
 
                         <div class="video-card-caption">
+                            <span class="video-tag">Hand in Hand 🤝</span>
                             <p class="video-romantic-caption">
-                                <em>Simple moments</em> kayak gini bareng kamu aja udah cukup banget <em>to make my
-                                    whole day happy</em> ✨
+                                Nggak perlu tau mau ke mana, <em>as long as I'm holding your hand</em>,
+                                semua jalan rasanya kayak pulang 🤍
                             </p>
                         </div>
                     </div>
@@ -551,7 +479,7 @@
                         </div>
 
                         <div class="envelope-front-text">
-                            <p class="envelope-to">Special for: <span>Ferdian Al Hasyimi 🤍</span></p>
+                            <p class="envelope-to">Special for: <span>Tedi Irawan 🤍</span></p>
                             <p class="envelope-lock-note" id="envelope-lock-note">🔒 Dijagain Stitch (usap kepalanya
                                 dulu yaa)</p>
                         </div>
@@ -606,7 +534,7 @@
 
                             <div class="letter-signoff">
                                 <span>With love,</span>
-                                <strong>Cinta</strong>
+                                <strong>Dinda</strong>
                             </div>
                         </div>
 
@@ -636,7 +564,7 @@
             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">Dari seseorang yang sangat bersyukur bisa
                 mengenalmu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Cinta</p>
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Dinda</p>
 
             <!-- Tombol Tiup Lilin -->
             <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin!</button>
@@ -666,7 +594,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">2</span>
+                                <span class="candle-digit">3</span>
                             </div>
                         </div>
                         <!-- Angka 1 -->
@@ -675,7 +603,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">1</span>
+                                <span class="candle-digit">2</span>
                             </div>
                         </div>
                     </div>
